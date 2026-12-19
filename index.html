@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pawtners : les gardiens du canapé</title>
+<meta name="description" content="Pawtners, un tower defense de chats, seul ou à deux sur le même clavier. Téléchargement gratuit pour Windows.">
+<meta property="og:title" content="Pawtners : les gardiens du canapé">
+<meta property="og:description" content="Un tower defense de chats, seul ou à deux. Gratuit pour Windows.">
+<meta property="og:image" content="img/salon.jpg">
+<link rel="icon" href="img/icon.png">
+<style>
+  :root {
+    --lav: #b9a7f0; --lav-deep: #6c56c9; --rose: #f6a8c8; --rose-deep: #e0679b;
+    --cream: #fff8f2; --ink: #3b2f5c; --soft: #7a6c9c; --card: #ffffffcc;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; color: var(--ink); line-height: 1.6;
+    font-family: "Nunito", "Segoe UI Rounded", "Segoe UI", system-ui, sans-serif;
+    background: radial-gradient(1200px 700px at 15% -10%, #e9dfff 0%, transparent 60%),
+                radial-gradient(1000px 600px at 100% 10%, #ffe1ee 0%, transparent 55%),
+                var(--cream);
+    min-height: 100vh;
+  }
+  a { color: var(--lav-deep); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  header.hero { text-align: center; padding: 72px 0 40px; position: relative; overflow: hidden; }
+  .paws { position: absolute; inset: 0; pointer-events: none; opacity: .18; font-size: 34px; }
+  .paws span { position: absolute; animation: float 9s ease-in-out infinite; }
+  @keyframes float { 0%,100% { transform: translateY(0) rotate(-8deg); } 50% { transform: translateY(-14px) rotate(8deg); } }
+  .logo {
+    font-size: clamp(56px, 11vw, 112px); font-weight: 900; margin: 0; letter-spacing: -2px; line-height: 1;
+    background: linear-gradient(90deg, #d9549a, #f06a4a, #f5b623, #45b86c, #3d8fe0, #8a63e8);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    -webkit-text-stroke: 3px #3b2f5c; paint-order: stroke fill;
+    filter: drop-shadow(0 5px 0 #3b2f5c) drop-shadow(0 14px 24px #6c56c955);
+  }
+  .tagline { font-size: clamp(18px, 2.6vw, 24px); color: var(--soft); margin: 18px auto 34px; max-width: 640px; }
+  .tagline b { color: var(--ink); }
+
+  .dl {
+    display: inline-flex; align-items: center; gap: 12px; text-decoration: none;
+    background: linear-gradient(135deg, var(--rose-deep), var(--lav-deep)); color: #fff;
+    font-weight: 800; font-size: 21px; padding: 18px 34px; border-radius: 999px;
+    box-shadow: 0 10px 28px #6c56c955, inset 0 -3px 0 #0002; transition: transform .15s, box-shadow .15s;
+  }
+  .dl:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 16px 34px #6c56c977, inset 0 -3px 0 #0002; }
+  .dl svg { width: 26px; height: 26px; }
+  .dl-note { margin-top: 14px; font-size: 14px; color: var(--soft); }
+
+  .shot-main { margin: 46px auto 0; max-width: 980px; border-radius: 22px; overflow: hidden;
+    box-shadow: 0 24px 60px #3b2f5c33; border: 6px solid #fff; }
+  .shot-main img { display: block; width: 100%; height: auto; }
+
+  section { padding: 56px 0 8px; }
+  h2 { font-size: 32px; margin: 0 0 22px; text-align: center; }
+  h2 small { display: block; font-size: 16px; font-weight: 600; color: var(--soft); margin-top: 4px; }
+
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
+  .card { background: var(--card); border-radius: 20px; padding: 22px 22px 18px; box-shadow: 0 8px 24px #3b2f5c14;
+    border: 2px solid #fff; backdrop-filter: blur(4px); }
+  .card .ico { font-size: 34px; }
+  .card h3 { margin: 6px 0 6px; font-size: 19px; }
+  .card p { margin: 0; color: var(--soft); font-size: 15.5px; }
+
+  .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .gallery figure { margin: 0; background: #fff; border-radius: 18px; overflow: hidden; box-shadow: 0 10px 28px #3b2f5c1f;
+    transition: transform .2s; }
+  .gallery figure:hover { transform: translateY(-4px) rotate(-.4deg); }
+  .gallery img { display: block; width: 100%; aspect-ratio: 1758 / 1055; object-fit: cover; cursor: zoom-in; }
+  .gallery figcaption { padding: 10px 16px 12px; font-weight: 700; }
+  .gallery figcaption span { font-weight: 500; color: var(--soft); }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  ul.clean { margin: 0; padding-left: 20px; }
+  ul.clean li { margin: 4px 0; }
+  kbd { background: #fff; border: 1px solid #d9cff5; border-bottom-width: 3px; border-radius: 7px;
+    padding: 1px 7px; font-family: inherit; font-size: 14px; font-weight: 700; }
+
+  .steps { counter-reset: s; list-style: none; padding: 0; margin: 0; }
+  .steps li { counter-increment: s; position: relative; padding-left: 46px; margin: 12px 0; }
+  .steps li::before { content: counter(s); position: absolute; left: 0; top: -2px; width: 32px; height: 32px; border-radius: 50%;
+    background: var(--lav); color: #fff; font-weight: 900; display: grid; place-items: center; }
+
+  footer { text-align: center; color: var(--soft); padding: 60px 0 40px; font-size: 14.5px; }
+
+  #zoom { position: fixed; inset: 0; background: #1e1733e6; display: none; place-items: center; z-index: 9; cursor: zoom-out; padding: 24px; }
+  #zoom img { max-width: 100%; max-height: 100%; border-radius: 14px; box-shadow: 0 20px 60px #000a; }
+
+  @media (max-width: 720px) {
+    .gallery, .two { grid-template-columns: 1fr; }
+    header.hero { padding-top: 48px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .paws span { animation: none; } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="paws" aria-hidden="true">
+    <span style="left:6%;top:18%">🐾</span><span style="left:88%;top:12%;animation-delay:-3s">🐾</span>
+    <span style="left:14%;top:70%;animation-delay:-5s">🐾</span><span style="left:80%;top:64%;animation-delay:-1s">🐾</span>
+    <span style="left:48%;top:6%;animation-delay:-7s">✨</span>
+  </div>
+  <div class="wrap">
+    <h1 class="logo">Pawtners</h1>
+    <p class="tagline"><b>Les gardiens du canapé</b> : un tower defense de chats, seul ou à deux sur le même clavier.</p>
+    <a class="dl" href="https://github.com/Leo-Laulan/Pawtners/releases/latest/download/Pawtners-windows.zip">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>
+      Télécharger pour Windows
+    </a>
+    <p class="dl-note">Gratuit · Windows 10 / 11 · environ 50 Mo · <a href="https://github.com/Leo-Laulan/Pawtners/releases">toutes les versions</a></p>
+    <div class="shot-main"><img src="img/salon.jpg" alt="Le salon : des chats défendent le canapé contre des concombres et des aspirateurs" data-zoom></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section>
+    <h2>Défends ton canapé<small>Des chats, des croquettes, et beaucoup de concombres</small></h2>
+    <div class="features">
+      <div class="card"><div class="ico">🐱</div><h3>Une bande de chats</h3><p>Lanceurs, DJ, archers, câlins… chaque chat a son style. Place-les, améliore-les et trouve les bons duos.</p></div>
+      <div class="card"><div class="ico">💞</div><h3>Les couples</h3><p>Deux chats voisins peuvent former un couple et taper plus fort. Les couples mixtes entre joueurs comptent double.</p></div>
+      <div class="card"><div class="ico">🎮</div><h3>À deux sur un PC</h3><p>Coopération ou versus en écran partagé, au clavier ou à la manette. Entraide, colis piégés, et fous rires.</p></div>
+      <div class="card"><div class="ico">🏠</div><h3>Quatre pièces</h3><p>Salon, cuisine, chambre et balcon, chacun avec ses chemins, ses ennemis et ses vagues signatures. Puis le mode sans fin.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Les pièces de la maison</h2>
+    <div class="gallery">
+      <figure><img src="img/salon.jpg" alt="Le salon" data-zoom loading="lazy"><figcaption>Le salon <span>· là où tout commence</span></figcaption></figure>
+      <figure><img src="img/cuisine.jpg" alt="La cuisine" data-zoom loading="lazy"><figcaption>La cuisine <span>· attention aux pigeons</span></figcaption></figure>
+      <figure><img src="img/chambre.jpg" alt="La chambre" data-zoom loading="lazy"><figcaption>La chambre <span>· les plus grosses vagues</span></figcaption></figure>
+      <figure><img src="img/balcon.jpg" alt="Le balcon" data-zoom loading="lazy"><figcaption>Le balcon <span>· le défi final</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>Installer et jouer</h2>
+    <div class="two">
+      <div class="card">
+        <h3>En trois étapes</h3>
+        <ol class="steps">
+          <li>Télécharge <b>Pawtners-windows.zip</b> avec le bouton plus haut.</li>
+          <li>Clic droit sur le zip → <b>Extraire tout</b>.</li>
+          <li>Lance <b>Pawtners.exe</b>. Si Windows affiche « PC protégé », clique sur <b>Informations complémentaires</b> puis <b>Exécuter quand même</b> (le jeu n'est pas signé).</li>
+        </ol>
+        <p style="color:var(--soft);font-size:15px;margin:12px 0 0">Le jeu te prévient au menu quand une nouvelle version sort.</p>
+      </div>
+      <div class="card">
+        <h3>Configuration</h3>
+        <ul class="clean">
+          <li>Windows 10 ou 11, 64 bits</li>
+          <li>Carte graphique compatible Vulkan</li>
+          <li>Clavier, ou une à deux manettes</li>
+          <li>Réglages &gt; Graphismes légers pour les petits PC</li>
+        </ul>
+        <h3 style="margin-top:18px">Touches de base</h3>
+        <ul class="clean">
+          <li><kbd>Échap</kbd> pause · <kbd>F1</kbd> aide des touches · <kbd>F11</kbd> plein écran</li>
+          <li><kbd>V</kbd> (J1) pour lancer la vague</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Crédits</h2>
+    <div class="card" style="text-align:center">
+      <p style="margin:0">Un jeu de <b>Léo</b>, fait avec le moteur <a href="https://godotengine.org">Godot</a>.<br>
+      Licences des bibliothèques et polices : fichier <b>LICENSES.txt</b> dans le zip, et page Crédits du jeu.</p>
+    </div>
+  </section>
+</main>
+
+<footer>🐾 Pawtners · <a href="https://github.com/Leo-Laulan/Pawtners">GitHub</a></footer>
+
+<div id="zoom"><img alt=""></div>
+<script>
+  const z = document.getElementById('zoom'), zi = z.querySelector('img');
+  document.querySelectorAll('[data-zoom]').forEach(i => i.addEventListener('click', () => { zi.src = i.src; z.style.display = 'grid'; }));
+  z.addEventListener('click', () => { z.style.display = 'none'; });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') z.style.display = 'none'; });
+</script>
+</body>
+</html>
