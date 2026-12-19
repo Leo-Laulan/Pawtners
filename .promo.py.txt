@@ -1,0 +1,111 @@
+import sys
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
+
+V = "D:/Pawtners/vitrine/img/"
+FONT = "D:/Pawtners/assets/fonts/Fredoka.ttf"
+W, H = 1920, 1080
+INK = (59, 47, 92)
+
+
+def font(size, weight=700):
+    f = ImageFont.truetype(FONT, size)
+    f.set_variation_by_axes([weight, 100])
+    return f
+
+
+def cover(img, w, h):
+    s = max(w / img.width, h / img.height)
+    img = img.resize((round(img.width * s), round(img.height * s)), Image.LANCZOS)
+    x, y = (img.width - w) // 2, (img.height - h) // 2
+    return img.crop((x, y, x + w, y + h))
+
+
+def rainbow(w, h):
+    stops = [(217, 84, 154), (240, 106, 74), (245, 182, 35), (69, 184, 108), (61, 143, 224), (138, 99, 232)]
+    g = Image.new("RGB", (w, 1))
+    for x in range(w):
+        t = x / max(1, w - 1) * (len(stops) - 1)
+        i = min(int(t), len(stops) - 2)
+        k = t - i
+        a, b = stops[i], stops[i + 1]
+        g.putpixel((x, 0), tuple(round(a[c] + (b[c] - a[c]) * k) for c in range(3)))
+    return g.resize((w, h))
+
+
+# Fond : le salon, plein cadre.
+base = cover(Image.open(sys.argv[2]).convert("RGB").crop((0, 30, 1758, 1019)), W, H).convert("RGBA")
+
+# Voile crème/lavande à gauche pour le texte.
+veil = Image.new("RGBA", (W, H))
+vd = ImageDraw.Draw(veil)
+for x in range(W):
+    t = x / W
+    a = 230 if t < 0.22 else max(0, round(230 * (1 - (t - 0.22) / 0.30)))
+    vd.line([(x, 0), (x, H)], fill=(255, 246, 250, a))
+base = Image.alpha_composite(base, veil)
+
+# Halo lavande doux en haut à gauche.
+glow = Image.new("RGBA", (W, H))
+ImageDraw.Draw(glow).ellipse((-300, -380, 900, 520), fill=(201, 182, 255, 120))
+base = Image.alpha_composite(base, glow.filter(ImageFilter.GaussianBlur(120)))
+
+# Titre arc-en-ciel contourné, avec ombre portée.
+title = "Pawtners"
+tf = font(196, 700)
+d = ImageDraw.Draw(base)
+l, t, r, b = d.textbbox((0, 0), title, font=tf, stroke_width=10)
+tw, th = r - l, b - t
+tx, ty = 96, 250
+mask = Image.new("L", (tw, th))
+ImageDraw.Draw(mask).text((-l, -t), title, font=tf, fill=255, stroke_width=0)
+outline = Image.new("L", (tw, th))
+ImageDraw.Draw(outline).text((-l, -t), title, font=tf, fill=255, stroke_width=10, stroke_fill=255)
+shadow = Image.new("RGBA", (W, H))
+shadow.paste((108, 86, 201, 110), (tx, ty + 26), outline)
+base = Image.alpha_composite(base, shadow.filter(ImageFilter.GaussianBlur(18)))
+base.paste((*INK, 255), (tx, ty + 9), outline)
+base.paste((*INK, 255), (tx, ty), outline)
+base.paste(rainbow(tw, th), (tx, ty), mask)
+
+# Icône du jeu au-dessus du titre.
+icon = Image.open(V + "icon.png").convert("RGBA").resize((150, 150), Image.LANCZOS)
+base.alpha_composite(icon, (tx + 6, ty - 170))
+
+d = ImageDraw.Draw(base)
+d.text((tx + 8, ty + th + 22), "les gardiens du canapé", font=font(64, 600), fill=INK)
+d.text((tx + 10, ty + th + 108), "Un tower defense de chats, seul ou à deux.", font=font(38, 500), fill=(122, 108, 156))
+
+# Pastilles.
+cx, cy = tx + 8, ty + th + 196
+for label, bg in [("Gratuit", (246, 168, 200)), ("Coop & versus", (185, 167, 240)), ("Windows", (255, 214, 140))]:
+    f = font(34, 700)
+    bw = round(d.textlength(label, font=f)) + 52
+    d.rounded_rectangle((cx, cy + 5, cx + bw, cy + 69), 32, fill=INK)
+    d.rounded_rectangle((cx, cy, cx + bw, cy + 64), 32, fill=bg, outline=INK, width=4)
+    d.text((cx + 26, cy + 9), label, font=f, fill=INK)
+    cx += bw + 18
+
+# Trois polaroïds des autres pièces, en bas à droite.
+rooms = [("cuisine", -6), ("chambre", 3), ("balcon", -2)]
+px = W - 3 * 330 - 40
+for i, (name, ang) in enumerate(rooms):
+    shot = cover(Image.open(V + name + ".jpg").convert("RGB").crop((120, 70, 1640, 860)), 290, 176)
+    card = Image.new("RGBA", (314, 246), (255, 255, 255, 255))
+    card.paste(shot, (12, 12))
+    cd = ImageDraw.Draw(card)
+    cd.rectangle((0, 0, 313, 245), outline=INK, width=4)
+    lab = name.capitalize()
+    lf = font(32, 600)
+    cd.text(((314 - cd.textlength(lab, font=lf)) / 2, 196), lab, font=lf, fill=INK)
+    card = card.rotate(ang, resample=Image.BICUBIC, expand=True)
+    sh = Image.new("RGBA", card.size, (40, 30, 70, 0))
+    sh.putalpha(card.getchannel("A").point(lambda a: a * 0.45))
+    layer = Image.new("RGBA", (W, H))
+    x, y = px + i * 330, H - card.height - 46 + (12 if i == 1 else 0)
+    layer.paste(sh, (x + 8, y + 14), sh)
+    base = Image.alpha_composite(base, layer.filter(ImageFilter.GaussianBlur(10)))
+    base.alpha_composite(card, (x, y))
+
+out = sys.argv[1] if len(sys.argv) > 1 else V + "promo.jpg"
+base.convert("RGB").save(out, quality=90, optimize=True, progressive=True)
+print(out)

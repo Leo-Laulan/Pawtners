@@ -4,7 +4,7 @@ Un tower defense de chats, seul ou à deux sur le même clavier.
 
 **[Page du jeu et téléchargement](https://leo-laulan.github.io/Pawtners/)** · [Télécharger directement (Windows)](https://github.com/Leo-Laulan/Pawtners/releases/latest/download/Pawtners-windows.zip)
 
-![Le salon](img/salon.jpg)
+![Pawtners : les gardiens du canapé](img/promo.jpg)
 
 ## Installer
 1. Télécharge `Pawtners-windows.zip`.
